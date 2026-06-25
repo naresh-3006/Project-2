@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeHer Quiz</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { background: #fff9fb; font-family: 'Poppins', sans-serif; padding: 20px; }
+h2 { color: #e91e63; text-align: center; margin-bottom: 20px; }
+.quiz-container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.question { font-weight: 600; margin-bottom: 12px; }
+.options button { display: block; margin: 8px 0; padding: 10px; width: 100%; border: 1px solid #e91e63; border-radius: 8px; background: white; cursor: pointer; transition: 0.3s; }
+.options button:hover { background: #fce4ec; }
+.options button.correct { background: rgb(152, 228, 152); color: white; }
+.options button.wrong { background: rgb(209, 88, 88); color: white; }
+#result { text-align: center; margin-top: 20px; font-size: 18px; color: #e91e63; font-weight: 600; }
+.progress-container { width: 100%; background: #f0f0f0; border-radius: 8px; margin: 15px 0; height: 12px; }
+#progress-bar { height: 12px; background: #e91e63; width: 0%; border-radius: 8px; transition: 0.3s; }
+.quiz-buttons { display:flex; justify-content:space-between; margin-top: 15px; }
+.quiz-buttons button { padding:10px 15px; border:none; border-radius:6px; color:white; cursor:pointer; }
+.cancel-btn { background:#d32f2f; }
+.home-btn { background:#1976d2; }
+</style>
+</head>
+<body>
+
+<h2>Women Safety Awareness Quiz</h2>
+
+<div class="quiz-container" id="quiz-container">
+  <!-- Quiz content -->
+</div>
+
+<div class="progress-container">
+  <div id="progress-bar"></div>
+</div>
+
+<div id="result"></div>
+
+<div class="quiz-buttons">
+  <button class="cancel-btn" onclick="cancelQuiz()">❌ Cancel Quiz</button>
+  <button class="home-btn" onclick="backToHome()">🏠 Back to Home</button>
+  <button onclick="prevQuestion()" style="background:#9c27b0; color:white;">⬅️ Previous</button>
+  <button onclick="skipQuestion()" style="background:#ff9800; color:white;">⏭️ Skip</button>
+
+  <button onclick="restartQuiz()" style="background:#ff9800; color:white;">🔄 Restart Quiz</button>
+</div>
+
+<script>
+const quizData = [
+  { question: "You feel unsafe while walking alone at night. What should you do?", options: ["Call a friend to track your location","Ignore your feelings","Post on social media","Run without planning"], answer: 0 },
+  { question: "A stranger approaches you asking for directions, but you feel uncomfortable. What is safest?", options: ["Politely say no and walk away","Follow them to help","Ignore and continue talking","Ask for their ID first"], answer: 0 },
+  {
+    question: "What is India's women safety emergency number?",
+    options: ["108", "100", "1091", "112"],
+    answer: 2
+  },
+  {
+    question: "What should you do if harassment occurs in public?",
+    options: ["Stay silent", "Shout for help & seek witnesses", "Walk away quietly", "Wait for them to leave"],
+    answer: 1
+  },
+  {
+    question: "If you witness a woman being harassed, what should you do?",
+    options: ["Record & report", "Ignore", "Laugh it off", "Join in"],
+    answer: 0
+  },
+  { question: "Someone is harassing you online. What's the right action?", options: ["Block and report them","Reply angrily","Share personal info","Ignore forever"], answer: 0 },
+  { question: "If you feel unsafe in a public place, you should:", options: ["Locate security personnel or helpdesk","Stay isolated","Argue with strangers","Call a random number"], answer: 0 },
+  { question: "You are in a taxi and feel unsafe. What should you do?", options: ["Share live location with a trusted contact","Sit quietly","Turn off your phone","Ignore safety concerns"], answer: 0 },
+  { question: "At workplace, someone is making inappropriate comments. Your action should be:", options: ["Report to HR or internal committee","Respond aggressively","Ignore always","Quit immediately"], answer: 0 },
+  { question: "If you notice suspicious activity near your home:", options: ["Inform local authorities","Confront strangers alone","Do nothing","Post on social media only"], answer: 0 },
+  { question: "You are lost in an unknown city. You should:", options: ["Contact local helpline or friends","Trust a random stranger blindly","Post on social media only","Panic"], answer: 0 },
+  { question: "A friend feels unsafe and calls you. You should:", options: ["Listen, track location, call emergency if needed","Ignore the call","Tell them to solve alone","Hang up"], answer: 0 },
+  { question: "If attacked in public, the first thing to do is:", options: ["Shout for help and create attention","Do nothing","Hide silently","Record video only"], answer: 0 }
+];
+
+let currentQuiz = 0;
+let score = 0;
+
+const container = document.getElementById('quiz-container');
+const progressBar = document.getElementById('progress-bar');
+const resultDiv = document.getElementById('result');
+
+function loadQuiz() {
+  if (currentQuiz >= quizData.length) {
+    container.style.display = 'none';
+    resultDiv.innerHTML = `<h3>You scored ${score} out of ${quizData.length}! 🎉</h3>
+    <button onclick="backToHome()" class="home-btn">🏠 Back to Home</button>`;
+    return;
+  }
+  container.style.display='block';
+  const q = quizData[currentQuiz];
+  container.innerHTML = `
+    <div class="question">${currentQuiz+1}. ${q.question}</div>
+    <div class="options">
+      ${q.options.map((opt, idx) => `<button onclick="checkAnswer(this, ${idx})">${opt}</button>`).join('')}
+    </div>
+  `;
+  updateProgress();
+}
+
+function checkAnswer(btn, selected) {
+  const q = quizData[currentQuiz];
+  const optionButtons = document.querySelectorAll('.options button');
+
+  // Light color shades for feedback
+  const correctColor = '#b2f2bb';  // light green
+  const wrongColor = '#ffb3b3';    // light red
+  const textColor = '#333';        // darker text for readability
+
+  if (selected === q.answer) {
+    btn.style.background = correctColor;
+    btn.style.color = textColor;
+    btn.style.transition = 'background 0.3s ease';
+    score++;
+  } else {
+    btn.style.background = wrongColor;
+    btn.style.color = textColor;
+    btn.style.transition = 'background 0.3s ease';
+
+    // Highlight correct answer
+    optionButtons[q.answer].style.background = correctColor;
+    optionButtons[q.answer].style.color = textColor;
+  }
+
+  // Disable all buttons after answer selection
+  optionButtons.forEach(b => b.disabled = true);
+
+  // Move to next question after short delay
+  setTimeout(() => {
+    currentQuiz++;
+    loadQuiz();
+  }, 1000);
+}
+
+
+
+function cancelQuiz() {
+  const confirmCancel = confirm("Are you sure you want to cancel the quiz?");
+  
+  if (confirmCancel) {
+    // User clicked OK → cancel quiz and go home
+    window.location.href = "safe.html";
+    container.style.display = 'none';
+    resultDiv.innerHTML = "❌ Quiz cancelled.";
+    const progressBar = document.getElementById('progress-bar');
+    if (progressBar) progressBar.style.width = '0%';
+    currentQuiz = 0;
+    score = 0;
+  } else {
+    // User clicked Cancel → do nothing, stay in quiz
+    return;
+  }
+}
+
+// resttRT QUIZ
+function restartQuiz() {
+  if (confirm("Do you want to restart the quiz from the beginning?")) {
+    currentQuiz = 0;
+    score = 0;
+    loadQuiz();  // Reload the first question
+    const progressBar = document.getElementById('progress-bar');
+    if (progressBar) progressBar.style.width = '0%';
+    resultDiv.innerHTML = "";
+  }
+}
+
+function skipQuestion() {
+  if (currentQuiz < quizData.length - 1) {
+    currentQuiz++;
+    loadQuiz();
+  } else {
+    alert("This is the last question!");
+  }
+}
+
+function prevQuestion() {
+  if (currentQuiz > 0) {
+    currentQuiz--;
+    loadQuiz();
+  } else {
+    alert("You're on the first question!");
+  }
+}
+
+
+function backToHome(){
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+   window.location.href = "safe.html";
+}
+
+// start quiz
+loadQuiz();
+</script>
+
+</body>
+</html>

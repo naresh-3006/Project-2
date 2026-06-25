@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeHer – Women Safety Awareness</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>SafeHer</h1>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#awareness">Awareness</a></li>
+      <li><a href="#map">NGO Map</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div>
+      <h2>Empowering Women Through Awareness & Safety</h2>
+      <p>Together, we can build a safer and stronger community by spreading knowledge, support, and empowerment.</p>
+    </div>
+  </section>
+
+  <!-- Awareness Section -->
+  <section class="awareness" id="awareness">
+    <h2>Awareness & Learning</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Know Your Rights</h3>
+        <p>Understand the laws and rights that protect women from violence and harassment.</p>
+        <button onclick="window.open('rights.html', '_blank')">Learn More</button>
+      </div>
+
+      <div class="card">
+        <h3>Self-Defense</h3>
+        <p>Watch expert-led tutorials on basic self-defense moves and safety techniques.</p>
+        <button
+          onclick="window.open('https://www.youtube.com/results?search_query=self+defense+for+women', '_blank')">Watch
+          Videos</button>
+      </div>
+
+
+      <!-- Quiz Section (outside the card) -->
+      <section id="quiz-section" style="display:none; padding:40px; background:#fff0f5;">
+        <div id="quiz-container"></div>
+        <div id="result" style="margin-top: 20px; font-size: 18px;"></div>
+      </section>
+      <div class="card">
+        <h3>Take a Quiz</h3>
+        <p>Test your awareness with interactive quizzes on women’s safety and empowerment.</p>
+        <button onclick="window.open('quiz.html', '_blank')">Start Quiz</button>
+        <section id="quiz-section">
+          <div id="quiz-container"></div>
+          <div id="result" style="margin-top: 20px; font-size: 18px;"></div>
+        </section>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map" id="map">
+    <h2>Find Verified NGOs & Shelters Near You</h2>
+    <button class="location-btn" onclick="getLocation()">📍 Show My Location</button>
+
+    <!-- Location info display -->
+    <div id="locationInfo" style="margin-top: 15px; font-size: 16px; color: #333;"></div>
+
+    <iframe id="mapFrame" src="https://www.google.com/maps?q=NGO%20near%20me&output=embed"></iframe>
+
+    <!-- Share link -->
+    <div id="shareSection" style="display:none; margin-top:15px;">
+      <p>Share your current location:</p>
+      <a id="shareLink" href="#" target="_blank"
+        style="background:#007bff; color:white; padding:10px 15px; border-radius:6px; text-decoration:none;">
+        📤 Share Location
+      </a>
+    </div>
+  </section>
+
+ <!-- Floating Chatbot Button -->
+<button class="chatbot-float" onclick="toggleChat()">💬</button>
+
+<!-- Chat Window -->
+<div class="chatbox" id="chatbox">
+  <div class="chat-header">
+    SafeHer Chatbot
+    <span class="close-chat" onclick="toggleChat()">✖</span>
+  </div>
+  <div class="chat-messages" id="messages"></div>
+  <div class="chat-input">
+    <input type="text" id="userInput" placeholder="Type your message..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 SafeHer | Empowering Women Everywhere</p>
+    <p>📍 Address: Poornima College of Engineering, Jaipur, Rajasthan, India</p>
+    <p>📞 Helpline: +91-9876XXXXXX | ✉️ Email: support@safeher.org</p>
+    <p>Follow us:
+      <a href="https://www.instagram.com" target="_blank" style="color:white; text-decoration:underline;">Instagram</a>
+      |
+      <a href="https://www.facebook.com" target="_blank" style="color:white; text-decoration:underline;">Facebook</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
